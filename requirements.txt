@@ -1,0 +1,5 @@
+python-dotenv
+pypdf
+pandas
+requests
+streamlit

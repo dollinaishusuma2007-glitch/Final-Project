@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A visual workspace for designing intelligent AI applications." />
+  <title>Intelligent Apps Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>AI Studio</span></div>
+      <div class="workspace-switcher"><span class="status-dot"></span><span>Study assistant</span><span class="chevron">⌄</span></div>
+      <nav class="nav" aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◈</span>Overview</button>
+        <button class="nav-item" data-view="chatbots"><span class="nav-icon">◌</span>Chatbots</button>
+        <button class="nav-item" data-view="recommenders"><span class="nav-icon">◎</span>Recommenders</button>
+        <button class="nav-item" data-view="dashboards"><span class="nav-icon">▥</span>Dashboards</button>
+        <button class="nav-item" data-view="automation"><span class="nav-icon">↗</span>Automation</button>
+        <p class="nav-label nav-label-spaced">Build</p>
+        <button class="nav-item" data-view="prompt-lab"><span class="nav-icon">⌘</span>Prompt lab <span class="new-badge">NEW</span></button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">□</span>Projects</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="progress-card"><div class="progress-top"><span>Guide progress</span><strong>32%</strong></div><div class="progress-track"><span></span></div><p>3 of 10 chapters explored</p></div>
+        <button class="nav-item"><span class="nav-icon">?</span>Help center</button>
+        <div class="profile"><div class="avatar">PS</div><div><strong>Priya Shah</strong><small>Builder plan</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><button class="icon-button" aria-label="Notifications">♢<span class="notification"></span></button><button class="share-button">⇧ Share</button></div></header>
+
+      <section class="content-wrap" id="overview-view">
+        <div class="hero reveal"><div><p class="eyebrow">THURSDAY, AUGUST 27, 2026 <span class="eyebrow-line"></span> BUILD SESSION 04</p><h1>Turn smart ideas<br /><em>into useful apps.</em></h1><p class="hero-copy">Design, explore, and prototype intelligent experiences with the four building blocks of GenAI.</p></div><div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">✦<small>AI</small></div><span class="orbit-chip chip-top">RAG</span><span class="orbit-chip chip-right">LLM</span><span class="orbit-chip chip-bottom">DATA</span></div></div>
+        <div class="section-heading reveal"><div><p class="section-kicker">YOUR BUILDING BLOCKS</p><h2>What are you making today?</h2></div><button class="text-button" id="resetView">Reset view ↺</button></div>
+        <div class="building-grid reveal">
+          <button class="building-card card-chatbot" data-mode="chatbots"><span class="card-icon">◌</span><span class="card-number">01</span><h3>Chatbots</h3><p>Hold a conversation that remembers what matters.</p><span class="card-link">Explore architecture <b>↗</b></span></button>
+          <button class="building-card card-recommender" data-mode="recommenders"><span class="card-icon">◎</span><span class="card-number">02</span><h3>Recommenders</h3><p>Help people find the next thing they will love.</p><span class="card-link">Explore patterns <b>↗</b></span></button>
+          <button class="building-card card-dashboard" data-mode="dashboards"><span class="card-icon">▥</span><span class="card-number">03</span><h3>Dashboards</h3><p>Turn raw numbers into a decision someone can use.</p><span class="card-link">Explore insights <b>↗</b></span></button>
+          <button class="building-card card-automation" data-mode="automation"><span class="card-icon">↗</span><span class="card-number">04</span><h3>Automation</h3><p>Chain the small steps so important work keeps moving.</p><span class="card-link">Explore workflows <b>↗</b></span></button>
+        </div>
+
+        <div class="workspace-grid reveal">
+          <section class="panel prompt-panel"><div class="panel-heading"><div><p class="section-kicker">PROMPT LAB</p><h2 id="labTitle">Give your app a job</h2></div><span class="live-pill"><i></i> Live preview</span></div><p class="panel-copy" id="labCopy">Try a real request. The studio will shape it into a useful application response.</p><label class="input-label" for="promptInput">Your request</label><div class="prompt-input-wrap"><textarea id="promptInput" rows="3">I need a short, funny book for a long flight.</textarea><button id="runPrompt" class="run-button">Run <span>↗</span></button></div><div class="suggestions"><span>Try a scenario</span><button data-prompt="Explain photosynthesis like I am twelve.">Explain a concept</button><button data-prompt="Show me the key trend in this week's sales.">Read some data</button><button data-prompt="A customer says their order is late.">Handle a request</button></div><div class="response-box"><div class="response-header"><span><i class="spark">✦</i> Generated response</span><span id="responseType">RECOMMENDER</span></div><p id="responseText">A light, funny read for a long flight? Try <strong>The Hitchhiker's Guide to the Galaxy</strong> for its quick chapters and wonderfully absurd humor.</p><div class="response-meta"><span>Confidence <strong id="confidence">92%</strong></span><span>Grounded <strong>Yes</strong></span><button aria-label="Copy response" id="copyResponse">▣</button></div></div></section>
+          <aside class="panel recipe-panel"><div class="panel-heading"><div><p class="section-kicker">THE RECIPE</p><h2>How intelligence flows</h2></div><span class="recipe-count">04 steps</span></div><div class="recipe-flow"><div class="recipe-step done"><span class="step-icon">↓</span><div><strong>Input</strong><small>What the user gives</small></div><b>✓</b></div><span class="flow-line"></span><div class="recipe-step current"><span class="step-icon">⌁</span><div><strong>Understand</strong><small>Intent, context, data</small></div><b>•</b></div><span class="flow-line"></span><div class="recipe-step"><span class="step-icon">✦</span><div><strong>Decide / generate</strong><small>Answer, list, or action</small></div><b>•</b></div><span class="flow-line"></span><div class="recipe-step"><span class="step-icon">↑</span><div><strong>Respond</strong><small>Useful outcome</small></div><b>•</b></div></div><div class="recipe-note"><span>⌁</span><p><strong>Good apps feel simple.</strong><br />The complexity belongs behind the interface.</p></div></aside>
+        </div>
+
+        <section class="activity-section reveal"><div class="section-heading"><div><p class="section-kicker">KEEP EXPLORING</p><h2>Recent build activity</h2></div><button class="text-button">View all ↗</button></div><div class="activity-list"><div class="activity-item"><span class="activity-icon purple">◌</span><div><strong>Chatbot architecture</strong><p>Added conversation memory and a fallback response</p></div><time>12 min ago</time><span class="activity-status complete">Complete</span></div><div class="activity-item"><span class="activity-icon green">▥</span><div><strong>Sales insights dashboard</strong><p>Connected a sample CSV and generated a summary</p></div><time>Yesterday</time><span class="activity-status progress">In progress</span></div><div class="activity-item"><span class="activity-icon orange">↗</span><div><strong>Support-desk workflow</strong><p>Mapped classify → draft → approve → send</p></div><time>2 days ago</time><span class="activity-status draft">Draft</span></div></div></section>
+        <footer><span>INTELLIGENT APPLICATIONS & SOLUTION DEVELOPMENT</span><span>Build thoughtfully <i>✦</i></span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
